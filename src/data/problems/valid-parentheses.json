@@ -1,0 +1,17 @@
+{
+  "id": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "medium",
+  "tags": ["stack", "strings"],
+  "description": "Given a string `s` containing only the characters `()[]{}`, return `true` if every bracket is closed by the same type of bracket in the correct order, otherwise `false`.",
+  "functionName": "isValid",
+  "starterCode": "function isValid(s) {\n  // your code here\n}\n",
+  "tests": [
+    { "input": ["()"], "expected": true },
+    { "input": ["()[]{}"], "expected": true },
+    { "input": ["(]"], "expected": false },
+    { "input": ["([{}])"], "expected": true },
+    { "input": ["(("], "expected": false, "hidden": true },
+    { "input": ["){"], "expected": false, "hidden": true }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "easy",
+  "tags": ["arrays", "hash map"],
+  "description": "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`.\n\nYou may assume there is exactly one solution and you may not use the same element twice. Return the indices in increasing order.",
+  "functionName": "twoSum",
+  "starterCode": "function twoSum(nums, target) {\n  // your code here\n}\n",
+  "tests": [
+    { "input": [[2, 7, 11, 15], 9], "expected": [0, 1] },
+    { "input": [[3, 2, 4], 6], "expected": [1, 2] },
+    { "input": [[3, 3], 6], "expected": [0, 1] },
+    { "input": [[-1, -2, -3, -4, -5], -8], "expected": [2, 4], "hidden": true }
+  ]
+}

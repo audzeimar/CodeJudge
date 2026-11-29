@@ -1,0 +1,15 @@
+{
+  "id": "reverse-string",
+  "title": "Reverse String",
+  "difficulty": "easy",
+  "tags": ["strings"],
+  "description": "Return the string `s` reversed.",
+  "functionName": "reverseString",
+  "starterCode": "function reverseString(s) {\n  // your code here\n}\n",
+  "tests": [
+    { "input": ["hello"], "expected": "olleh" },
+    { "input": ["CodeJudge"], "expected": "egduJedoC" },
+    { "input": [""], "expected": "" },
+    { "input": ["a"], "expected": "a", "hidden": true }
+  ]
+}

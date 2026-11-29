@@ -1,0 +1,34 @@
+{
+  "id": "fizzbuzz",
+  "title": "FizzBuzz",
+  "difficulty": "easy",
+  "tags": ["math", "loops"],
+  "description": "Return an array of strings for numbers from 1 to `n`. For multiples of 3 use `\"Fizz\"`, for multiples of 5 use `\"Buzz\"`, for multiples of both use `\"FizzBuzz\"`, otherwise use the number itself as a string.",
+  "functionName": "fizzBuzz",
+  "starterCode": "function fizzBuzz(n) {\n  // your code here\n}\n",
+  "tests": [
+    { "input": [3], "expected": ["1", "2", "Fizz"] },
+    { "input": [5], "expected": ["1", "2", "Fizz", "4", "Buzz"] },
+    {
+      "input": [15],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz"
+      ]
+    },
+    { "input": [0], "expected": [], "hidden": true }
+  ]
+}
