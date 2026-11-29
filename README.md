@@ -2,23 +2,36 @@
 
 Browser-based coding challenge platform and AI code evaluation tool built with **React**, **TypeScript**, and **Vite**—running entirely on the client side with no backend.
 
-> **Status:** Step 1 (Core MVP, Web Worker runner, Zod validation, and initial tests) is complete. Step 2 (hidden edge-case tests, AI code review mode, problem creator) and Step 3 (stats, theme toggle, polish) are in progress.
+> **Status:** Work in progress. The core of Step 1 is done: the test runner (Web Worker with a timeout), value comparison, Zod validation, the problem data, routing and the first tests with CI. The editor UI (Monaco), the AI code review mode, the problem creator and the stats page are still to do.
 
 <!-- TODO: Add live demo link once deployed (GitHub Pages / Vercel) -->
 <!-- TODO: Add screenshot or short GIF of the problem solver and test results -->
 
-## Features (Step 1)
+## What works now
 
-- **Problem catalog:** JSON-backed coding challenges (e.g., FizzBuzz, Palindrome, Array Sorting, Two Sum, Valid Parentheses) with prompt, difficulty, starter code, and test cases.
-- **Split-view workspace:** Problem instructions on the left, **Monaco Editor** (`@monaco-editor/react`) on the right, and a **Run tests** action.
-- **Sandboxed execution in a Web Worker:** User JavaScript runs off the main thread with a timeout (`2000 ms`) so infinite loops freeze only the worker and get terminated cleanly without crashing the UI.
-- **Detailed test feedback:** Per-test pass/fail status, input, expected vs. actual output, execution time, and clear handling for syntax errors, runtime exceptions, and timeouts.
-- **Schema validation & CI:** Problem definitions validated with **Zod**, formatted/linted with **ESLint** and **Prettier**, and checked automatically via **GitHub Actions** on push.
+- **Problem catalog:** 6 coding challenges stored as JSON files: FizzBuzz, Reverse String, Two Sum (easy), Valid Parentheses, Maximum Subarray (medium) and Merge Intervals (hard). Each one has a prompt, difficulty, starter code and test cases, including **hidden tests** for edge cases.
+- **Test runner in a Web Worker:** User JavaScript runs off the main thread with a timeout (`3000 ms` by default), so an infinite loop only blocks the worker, which then gets terminated without freezing the UI.
+- **Detailed test results (runner level):** For every test the runner returns a status (`passed`, `failed`, `error`, `timeout`), the input, expected and actual output, captured logs and execution time. It also reports a compile error when the code doesn't parse or the function is missing.
+- **Custom value comparison:** Arrays, plain objects, `NaN` and `-0` are compared correctly.
+- **Schema validation:** Problem definitions are validated with **Zod**.
+- **Routing:** Pages for the problem list, solving a problem, review and stats (React Router). The list page works; the other pages are placeholders for now.
+- **Tests & CI:** 23 tests with **Vitest** and **React Testing Library**. GitHub Actions runs lint (ESLint), format check (Prettier), type check, tests and build on every push.
+
+## Roadmap
+
+- [ ] Split-view solve page with the **Monaco Editor** (`@monaco-editor/react`) and a **Run tests** button connected to the runner
+- [ ] Test results panel in the UI
+- [ ] AI code review mode (rubric: correctness, performance, readability, best practices) with JSON export
+- [ ] Problem creator form with Zod validation
+- [ ] Stats page with charts (Recharts) based on attempts saved in localStorage
+- [ ] Dark / light theme
+- [ ] Live demo deployment
 
 ## Tech Stack
 
 - **Frontend:** React, TypeScript (`strict`), Vite, React Router
-- **Editor:** `@monaco-editor/react`
+- **Editor (planned):** `@monaco-editor/react`
+- **Charts (planned):** Recharts
 - **Validation:** Zod
 - **Testing:** Vitest, React Testing Library
 - **Tooling & CI:** ESLint, Prettier, GitHub Actions
@@ -36,7 +49,7 @@ npm run dev
 npm test
 ```
 
-## Design Decisions (Step 1)
+## Design Decisions
 
 - **Web Worker + timeout:** Running untrusted/user code on the main thread would block rendering or hang the tab on infinite loops. Executing inside a Web Worker with a hard timeout lets us kill runaway execution cleanly.
 - **Custom value comparison:** Comparing arrays, plain objects, `NaN`, and `-0` in JavaScript requires explicit handling rather than relying solely on `===`.
