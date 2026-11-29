@@ -23,7 +23,7 @@ Browser-based coding challenge platform and AI code evaluation tool built with *
 - Test results panel in the UI
 - AI code review mode (rubric: correctness, performance, readability, best practices) with JSON export
 - Problem creator form with Zod validation
-Stats page with charts (Recharts) based on attempts saved in localStorage
+  Stats page with charts (Recharts) based on attempts saved in localStorage
 - Dark / light theme
 - Live demo deployment
 
