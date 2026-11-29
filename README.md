@@ -19,13 +19,13 @@ Browser-based coding challenge platform and AI code evaluation tool built with *
 
 ## Roadmap
 
-Split-view solve page with the **Monaco Editor** (`@monaco-editor/react`) and a **Run tests** button connected to the runner
-Test results panel in the UI
-AI code review mode (rubric: correctness, performance, readability, best practices) with JSON export
-Problem creator form with Zod validation
+- Split-view solve page with the **Monaco Editor** (`@monaco-editor/react`) and a **Run tests** button connected to the runner
+- Test results panel in the UI
+- AI code review mode (rubric: correctness, performance, readability, best practices) with JSON export
+- Problem creator form with Zod validation
 Stats page with charts (Recharts) based on attempts saved in localStorage
-Dark / light theme
-Live demo deployment
+- Dark / light theme
+- Live demo deployment
 
 ## Tech Stack
 
